@@ -1,0 +1,85 @@
+from IPython.core.display import display, HTML
+import base64
+
+# 1. THE IMAGE PATH (Paste your copied path here)
+# Make sure there is NO '{' before the path
+image_path = "C:\Users\user\Desktop\Web Page\photo.jpg"
+
+# 2. HELPER FUNCTION (This converts the Drive image so the browser can see it)
+def get_image_base64(path):
+    try:
+        with open(path, "rb") as image_file:
+            return f"data:image/jpeg;base64,{base64.b64encode(image_file.read()).decode()}"
+    except:
+        return "https://via.placeholder.com/150?text=Image+Not+Found"
+
+image_data = get_image_base64(image_path)
+
+# 3. YOUR DATA
+name = "Muhammad Naseem Hafeez"
+user_id = "Naseem123"
+email = "phoolbhutta527@gmail.com"
+phone = "+3291386323"
+profession = "Web Developer & Designer"
+
+# 4. THE UPDATED HTML
+html_code = f"""
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+    body {{ background: linear-gradient(to right, #ffffff 80%, #00a2ff 20%); font-family: 'Roboto', sans-serif; display: flex; justify-content: center; padding-top: 50px; margin: 0; height: 100vh; }}
+    .container {{ background: white; width: 850px; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: flex; }}
+    .left-col {{ width: 30%; padding-right: 20px; }}
+    .right-col {{ width: 70%; }}
+    .profile-img-container {{ position: relative; width: 150px; height: 150px; margin-bottom: 30px; border: 1px solid #ddd; overflow: hidden; }}
+    .profile-img {{ width: 100%; height: 100%; object-fit: cover; }}
+    .change-photo {{ position: absolute; bottom: 0; width: 100%; background: rgba(0, 0, 0, 0.6); color: white; text-align: center; font-size: 11px; padding: 5px 0; }}
+    .section-title {{ color: #888; font-size: 11px; font-weight: bold; margin-top: 25px; text-transform: uppercase; letter-spacing: 1px; }}
+    .link-item, .skill-item {{ color: #444; font-size: 13px; margin-top: 8px; font-weight: 500; }}
+    .name {{ font-size: 22px; font-weight: bold; color: #333; }}
+    .profession-sub {{ color: #0062cc; font-size: 14px; margin-top: 5px; font-weight: 500; }}
+    .tabs {{ margin-top: 30px; border-bottom: 2px solid #e9ecef; display: flex; gap: 20px; }}
+    .tab {{ padding-bottom: 10px; font-size: 14px; font-weight: bold; color: #0062cc; border-bottom: 2px solid #0062cc; }}
+    .info-table {{ width: 100%; margin-top: 25px; border-collapse: collapse; }}
+    .info-table td {{ padding: 10px 0; font-size: 14px; }}
+    .label {{ width: 40%; font-weight: bold; color: #333; }}
+    .value {{ color: #0062cc; font-weight: 500; }}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="left-col">
+        <div class="profile-img-container">
+            <img src="{image_data}" class="profile-img" alt="Profile Picture">
+            <div class="change-photo">Change Photo</div>
+        </div>
+        <div class="section-title">Work Link</div>
+        <div class="link-item">Website Link</div>
+        <div class="link-item">Bootsnipp Profile</div>
+        <div class="link-item">Bootply Profile</div>
+        <div class="section-title">Skills</div>
+        <div class="skill-item">Web Designer</div>
+        <div class="skill-item">Web Developer</div>
+        <div class="skill-item">WordPress</div>
+        <div class="skill-item">WooCommerce</div>
+    </div>
+    <div class="right-col">
+        <div class="name">{name}</div>
+        <div class="profession-sub">{profession}</div>
+        <div class="tabs"><div class="tab">About</div><div style="color:#888; font-size:14px; font-weight:bold; cursor:pointer; margin-left: 20px;">Timeline</div></div>
+        <table class="info-table">
+            <tr><td class="label">User Id</td><td class="value">{user_id}</td></tr>
+            <tr><td class="label">Name</td><td class="value">{name}</td></tr>
+            <tr><td class="label">Email</td><td class="value">{email}</td></tr>
+            <tr><td class="label">Phone</td><td class="value">{phone}</td></tr>
+            <tr><td class="label">Profession</td><td class="value">{profession}</td></tr>
+        </table>
+    </div>
+</div>
+</body>
+</html>
+"""
+
+display(HTML(html_code))
